@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Issue Book</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="form-page">
+  <div class="form-container">
+    <h2 class="form-title">📕 Issue a Book</h2>
+
+    <form action="/issue-book" method="POST" class="issue-form">
+
+      <label for="book_id">Select Book:</label>
+      <select name="book_id" id="book_id" required>
+        <% books.forEach(book => { %>
+          <option value="<%= book.id %>"><%= book.title %></option>
+        <% }) %>
+      </select>
+
+      <label for="member_id">Select Member:</label>
+      <select name="member_id" id="member_id" required>
+        <% members.forEach(member => { %>
+          <option value="<%= member.id %>"><%= member.name %></option>
+        <% }) %>
+      </select>
+
+      <label for="issue_date">Issue Date:</label>
+      <input type="date" name="issue_date" id="issue_date" required>
+
+      <div class="form-buttons">
+        <button type="submit" class="ok-btn">📤 Issue Book</button>
+        <a href="/" class="back-btn">← Back to Home</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

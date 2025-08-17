@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Issued Books</title>
+</head>
+<body>
+  <h1>📖 Issued Books List</h1>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Book Title</th>
+      <th>Issued To</th>
+      <th>Issue Date</th>
+      <th>Return Date</th>
+      <th>Status</th>
+    </tr>
+    <% issues.forEach(issue => { %>
+      <tr>
+        <td><%= issue.title %></td>
+        <td><%= issue.name %></td>
+        <td><%= issue.issue_date %></td>
+        <td><%= issue.return_date || 'Not Returned' %></td>
+        <td>
+  <% if (issue.status === 'Issued') { %>
+    <form action="/return-book/<%= issue.id %>" method="POST" style="display:inline;">
+      <button type="submit">Return</button>
+    </form>
+  <% } else { %>
+    Returned
+  <% } %>
+</td>
+
+      </tr>
+    <% }) %>
+  </table>
+  <br>
+  <a href="/">⬅ Back to Home</a>
+</body>
+</html>

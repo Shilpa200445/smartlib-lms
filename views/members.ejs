@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Member List</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="section-heading"><i class="fas fa-users"></i> Member List</h1>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>👤 Name</th>
+          <th>📧 Email</th>
+          <th>📞 Phone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% members.forEach(member => { %>
+          <tr>
+            <td><%= member.name %></td>
+            <td><%= member.email %></td>
+            <td><%= member.phone %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  </div>
+
+</body>
+</html>

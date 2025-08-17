@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book List</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="section-heading"><i class="fas fa-book"></i> Book List</h1>
+
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>📘 Title</th>
+          <th>✍️ Author</th>
+          <th>🏢 Publisher</th>
+          <th>🔢 Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% books.forEach(book => { %>
+          <tr>
+            <td><%= book.title %></td>
+            <td><%= book.author %></td>
+            <td><%= book.publisher %></td>
+            <td><%= book.quantity %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+  </div>
+
+</body>
+</html>
